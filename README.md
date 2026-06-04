@@ -1,22 +1,36 @@
-# instanode-nextjs-starter
+# instanode-nextjs-starter — a Next.js + Prisma app that provisions its own database
 
-A Next.js 14 + Prisma starter that provisions its own Postgres database in a single curl call — no Docker, no signup, no connection string hunting.
+A **Next.js 14 + Prisma** starter for [instanode.dev](https://instanode.dev) that
+provisions its own Postgres database in a single API call — no signup, no Docker,
+no connection-string hunting. Built for AI coding agents and humans alike: clone,
+run one script, and you have a live database. Free anonymous tier (24h TTL,
+pgvector pre-installed). Docs + deploy: <https://instanode.dev>.
+
+## Clone and run
+
+```bash
+git clone https://github.com/InstaNode-dev/instanode-nextjs-starter.git
+cd instanode-nextjs-starter
+./scripts/setup-db.sh && pnpm install && pnpm prisma migrate dev --name init && pnpm dev
+```
+
+`setup-db.sh` calls `POST https://instanode.dev/db/new` and writes the returned
+`postgres://...sslmode=require` URL into `.env` as `DATABASE_URL`. The whole flow
+needs no account and no local Postgres. Under the hood it's just one call:
 
 ```bash
 curl -s -X POST https://instanode.dev/db/new -H 'Content-Type: application/json' -d '{"name":"nextjs-app"}' | jq
 ```
 
-That returns a live `postgres://...sslmode=require` URL you can drop into any Prisma, Drizzle, or `pg` app. Free tier: 10 MB, 24 h TTL, 5 provisions per day per /24. pgvector is pre-installed on every database.
+Free tier: 10 MB, 24 h TTL, 5 provisions per day per /24. Works equally well with `npm install` / `yarn install`.
 
-## Quickstart
+## Quickstart (existing checkout)
 
 ```bash
 ./scripts/setup-db.sh && pnpm install && pnpm prisma migrate dev --name init && pnpm dev
 ```
 
 `setup-db.sh` is idempotent — it writes `DATABASE_URL=...` into `.env` on first run and no-ops on subsequent runs.
-
-Works equally well with `npm install` / `yarn install`.
 
 ## What this gives you
 
